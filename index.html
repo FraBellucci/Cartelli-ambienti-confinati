@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartelli Ambienti Confinati</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #e0e0e0;
+            padding: 20px;
+        }
+        
+        .selector {
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        
+        .selector h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: 3px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .btn.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-print {
+            background: #27ae60;
+            color: white;
+            border-color: #27ae60;
+            margin-top: 20px;
+        }
+        
+        .btn-print:hover {
+            background: #229954;
+            border-color: #229954;
+        }
+        
+        .cartello {
+            width: 420mm;
+            height: 297mm;
+            background: #ffeb3b;
+            border: 12px solid #000;
+            margin: 20px auto;
+            padding: 25px;
+            display: none;
+            position: relative;
+        }
+        
+        .cartello.active {
+            display: block;
+        }
+        
+        .header {
+            text-align: center;
+            background: #d32f2f;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 3px solid #000;
+        }
+        
+        .header h1 {
+            font-size: 42px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        
+        .header .tipo {
+            font-size: 36px;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+        
+        .header .subtitle {
+            font-size: 20px;
+            margin-top: 8px;
+        }
+        
+        .warning-triangle {
+            width: 0;
+            height: 0;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-bottom: 100px solid #ffeb3b;
+            margin: 0 auto 10px auto;
+            position: relative;
+        }
+        
+        .warning-triangle::before {
+            content: "⚠️";
+            position: absolute;
+            font-size: 60px;
+            left: -30px;
+            top: 20px;
+        }
+        
+        .section {
+            background: white;
+            border: 3px solid #000;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 12px 0;
+        }
+        
+        .section-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #d32f2f;
+            margin-bottom: 12px;
+            border-bottom: 2px solid #d32f2f;
+            padding-bottom: 8px;
+        }
+        
+        .pericoli {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 12px 0;
+        }
+        
+        .pericolo-item {
+            display: flex;
+            align-items: center;
+            font-size: 22px;
+            padding: 10px;
+            background: #fff3cd;
+            border-radius: 5px;
+            border: 2px solid #ffc107;
+        }
+        
+        .pericolo-icon {
+            font-size: 36px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        
+        .pittogrammi {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .pittogramma {
+            width: 100px;
+            height: 100px;
+            border: 4px solid #d32f2f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+            background: white;
+            transform: rotate(45deg);
+            position: relative;
+        }
+        
+        .pittogramma span {
+            transform: rotate(-45deg);
+        }
+        
+        .dpi-list {
+            font-size: 22px;
+            line-height: 1.5;
+            margin-left: 20px;
+        }
+        
+        .dpi-list li {
+            margin: 8px 0;
+            list-style: none;
+            position: relative;
+            padding-left: 35px;
+        }
+        
+        .dpi-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #d32f2f;
+            font-weight: bold;
+            font-size: 28px;
+        }
+        
+        .emergenza-box {
+            background: #d32f2f;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 3px solid #000;
+        }
+        
+        .emergenza-box h3 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+        
+        .emergenza-box .numero {
+            font-size: 40px;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+        
+        .footer-warning {
+            background: #000;
+            color: #ffeb3b;
+            padding: 15px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        
+        .normativa {
+            text-align: center;
+            font-size: 16px;
+            color: #000;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .selector {
+                display: none;
+            }
+            
+            .cartello {
+                margin: 0;
+                box-shadow: none;
+                page-break-after: always;
+            }
+            
+            @page {
+                size: A3 landscape;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="selector">
+        <h2>📋 Seleziona il cartello da stampare</h2>
+        <p style="color:#666;margin-bottom:20px;">Clicca sul tipo di ambiente confinato</p>
+        <div class="btn-group">
+            <button class="btn active" onclick="mostraCartello('silos')">🌾 SILOS GRANAGLIE</button>
+            <button class="btn" onclick="mostraCartello('fossa')">💀 FOSSA LIQUAMI</button>
+            <button class="btn" onclick="mostraCartello('biogas')">💣 VASCA BIOGAS</button>
+        </div>
+        <button class="btn btn-print" onclick="window.print()">🖨️ STAMPA CARTELLO SELEZIONATO</button>
+    </div>
+
+    <!-- CARTELLO 1: SILOS GRANAGLIE -->
+    <div class="cartello active" id="cartello-silos">
+        <div class="header">
+            <h1>⚠️ AMBIENTE CONFINATO ⚠️</h1>
+            <div class="tipo">SILOS STOCCAGGIO GRANAGLIE</div>
+            <div class="subtitle">ACCESSO VIETATO SENZA AUTORIZZAZIONE SCRITTA</div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">⚠️ PERICOLI PRESENTI</div>
+            <div class="pittogrammi">
+                <div class="pittogramma"><span>🔥</span></div>
+                <div class="pittogramma"><span>☠️</span></div>
+                <div class="pittogramma"><span>⚠️</span></div>
+            </div>
+            <p style="text-align:center;font-size:18px;margin:10px 0;"><strong>Pittogrammi GHS/CLP - Reg. CE 1272/2008</strong></p>
+            <div class="pericoli">
+                <div class="pericolo-item">
+                    <span class="pericolo-icon">🔥</span>
+                    <strong>Polveri esplosive ATEX</strong>
+                </div>
+                <div class="pericolo-item">
+                    <span class="pericolo-icon">💀</span>
+                    <strong>Carenza O₂ (&lt;19,5%)</strong>
+                </div>
+                <div class="pericolo-item">
+                    <span class="pericolo-icon">☁️</span>
+                    <strong>Accumulo CO₂ (&gt;5000ppm)</strong>
+                </div>
+                <div class="pericolo-item">
+                    <span class="pericolo-icon">⚠️</span>
+                    <strong>Seppellimento valanga</strong>
+                </div>
+                <div class="pericolo-item">
+                    <span class="pericolo-icon">⬇️</span>
+                    <strong>Caduta dall'alto</strong>
+                </div>
+                <div class="pericolo-item">
+                    <span class="pericolo-icon">🌫️</span>
+                    <strong>Polveri soffocanti</strong>
+                </div>
+            </div>
+            <p style="font-size:20px;margin-top:10px;"><strong>Frasi H:</strong> H228 Solido infiammabile | H335 Può irritare vie respiratorie</p>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">🦺 DPI OBBLIGATORI (Obbligo)</div>
+            <ul class="dpi-list">
+                <li>Imbracatura anticaduta + linea vita EN 361</li>
+                <li>APVR o respiratore filtro P3 FFP3</li>
+                <li>Rilevatore multi-gas portatile (O₂, CO₂, LEL)</li>
+                <li>Casco, guanti, calzature antinfortunistiche</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">📋 MISURE OBBLIGATORIE</div>
+            <ul class="dpi-list">
+                <li>Permesso di lavoro art. 66 firmato dal DL</li>
+                <li>Misurazioni gas PRIMA dell'accesso</li>
+                <li>Ventilazione attiva durante intervento</li>
+                <li>Sorveglianza esterna PERMANENTE</li>
+                <li>Sistema recupero installato e testato</li>
+            </ul>
+        </div>
+        
+        <div class="emergenza-box">
+            <h3>🚨 EMERGENZE</h3>
+            <div class="numero">☎️ 118 - SANITARIA | 115 - VVF</div>
+        </div>
+        
+        <div class="footer-warning">
+            ⚠️ MAI ENTRARE PER SOCCORRERE SENZA APVR ⚠️
+        </div>
+        
+        <div class="normativa">
+            D.Lgs 81/08 art. 66 - DPR 177/2011 - Allegato XXV - UNI EN ISO 7010 - Reg. CLP CE 1272/2008
+        </div>
+    </div>
+
+    <!-- CARTELLO 2: FOSSA LIQUAMI -->
+    <div class="cartello" id="cartello-fossa">
+        <div class="header" style="background:#8b0000;">
+            <h1>☠️ AMBIENTE CONFINATO ☠️</h1>
+            <div class="tipo">FOSSA LIQUAMI ZOOTECNICI</div>
+            <div class="subtitle">PERICOLO MORTALE - ACCESSO VIETATO SENZA AUTORIZZAZIONE</div>
+        </div>
+        
+        <div class="section" style="border-color:#8b0000;border-width:4px;">
+            <div class="section-title" style="color:#8b0000;border-color:#8b0000;">💀 PERICOLI MORTALI IMMEDIATI</div>
+            <div class="pittogrammi">
+                <div class="pittogramma" style="border-color:#8b0000;"><span>☠️</span></div>
+                <div class="pittogramma" style="border-color:#8b0000;"><span>☠️</span></div>
+                <div class="pittogramma" style="border-color:#8b0000;"><span>🔥</span></div>
+            </div>
+            <p style="text-align:center;font-size:18px;margin:10px 0;"><strong>Pittogrammi GHS06-GHS02 - Reg. CE 1272/2008</strong></p>
+            <div class="pericoli">
+                <div class="pericolo-item" style="background:#ffcccc;border-color:#8b0000;">
+                    <span class="pericolo-icon">☠️</span>
+                    <strong>H₂S LETALE (&gt;700ppm MORTE)</strong>
+                </div>
+                <div class="pericolo-item" style="background:#ffcccc;border-color:#8b0000;">
+                    <span class="pericolo-icon">☠️</span>
+                    <strong>NH₃ tossico irritante</strong>
+                </div>
+                <div class="pericolo-item">
+                    <span class="pericolo-icon">💀</span>
+                    <strong>CO₂ asfissiante</strong>
+                </div>
+                <div class="pericolo-item">
+                    <span class="pericolo-icon">🫁</span>
+                    <strong>Carenza O₂ CRITICA</strong>
+                </div>
+                <div class="pericolo-item">
+                    <span class="pericolo-icon">🔥</span>
+                    <strong>CH₄ infiammabile</strong>
+                </div>
+                <div class="pericolo-item">
+                    <span class="pericolo-icon">⚡</span>
+                    <strong>Atmosfera esplosiva</strong>
+                </div>
+            </div>
+            <div style="background:#8b0000;color:white;padding:12px;text-align:center;font-size:26px;font-weight:bold;margin-top:12px;border-radius:6px;">
+                ⚠️ MORTE POSSIBILE IN &lt; 1 MINUTO ⚠️
+            </div>
+            <p style="font-size:20px;margin-top:10px;"><strong>Frasi H:</strong> H330 Letale se inalato | H220 Gas infiammabili | H335 Irritante vie respiratorie</p>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">🦺 DPI OBBLIGATORI</div>
+            <ul class="dpi-list">
+                <li style="color:#8b0000;font-weight:bold;">APVR CICLO CHIUSO (NO filtri!)</li>
+                <li>Imbracatura + tripode recupero motorizzato</li>
+                <li>Rilevatore multi-gas continuo (O₂,H₂S,NH₃,CO₂,LEL)</li>
+                <li>Tuta protezione chimica</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">📋 MISURE OBBLIGATORIE</div>
+            <ul class="dpi-list">
+                <li>Permesso lavoro + valutazione rischio specifica</li>
+                <li>Ventilazione forzata PRIMA e DURANTE</li>
+                <li>Squadra recupero addestrata (min 2 persone)</li>
+                <li>Misurazioni gas continue</li>
+                <li>Radio attiva permanente</li>
+            </ul>
+        </div>
+        
+        <div class="emergenza-box" style="background:#8b0000;">
+            <h3>🚨 EMERGENZE</h3>
+            <div class="numero">☎️ 118 - "INTOSSICAZIONE H₂S"</div>
+            <div class="numero">☎️ 115 - VIGILI DEL FUOCO</div>
+            <p style="font-size:22px;margin-top:10px;">NON ENTRARE - ATTENDERE VVF</p>
+        </div>
+        
+        <div class="footer-warning">
+            ☠️ NON ENTRARE SENZA APVR - MORTE CERTA ☠️
+        </div>
+        
+        <div class="normativa">
+            D.Lgs 81/08 art. 66 - DPR 177/2011 - Allegato XXV - UNI EN ISO 7010 - Reg. CLP CE 1272/2008
+        </div>
+    </div>
+
+    <!-- CARTELLO 3: VASCA BIOGAS -->
+    <div class="cartello" id="cartello-biogas">
+        <div class="header" style="background:#ff6600;">
+            <h1>💣 AMBIENTE CONFINATO ATEX 💣</h1>
+            <div class="tipo">VASCA DIGESTIONE BIOGAS</div>
+            <div class="subtitle">ZONA ATEX - RISCHIO ESPLOSIONE - ACCESSO VIETATO</div>
+        </div>
+        
+        <div class="section" style="border-color:#ff6600;border-width:4px;">
+            <div class="section-title" style="color:#ff6600;border-color:#ff6600;">💣 PERICOLI - ESPLOSIONE/TOSSICO</div>
+            <div class="pittogrammi">
+                <div class="pittogramma" style="border-color:#ff6600;"><span>🔥</span></div>
+                <div class="pittogramma" style="border-color:#ff6600;"><span>☠️</span></div>
+                <div class="pittogramma" style="border-color:#ff6600;"><span>⚡</span></div>
+            </div>
+            <p style="text-align:center;font-size:18px;margin:10px 0;"><strong>Pittogrammi GHS02-GHS06 - Reg. CE 1272/2008 + ATEX</strong></p>
+            <div class="pericoli">
+                <div class="pericolo-item" style="background:#ffe6cc;border-color:#ff6600;">
+                    <span class="pericolo-icon">💣</span>
+                    <strong>CH₄ ESPLOSIVO (15-28%vol)</strong>
+                </div>
+                <div class="pericolo-item" style="background:#ffcccc;">
+                    <span class="pericolo-icon">☠️</span>
+                    <strong>H₂S LETALE (&gt;300ppm)</strong>
+                </div>
+                <div class="pericolo-item">
+                    <span class="pericolo-icon">☁️</span>
+                    <strong>CO₂ concentrato</strong>
+                </div>
+                <div class="pericolo-item">
+                    <span class="pericolo-icon">💀</span>
+                    <strong>Carenza O₂</strong>
+                </div>
+                <div class="pericolo-item" style="background:#ffe6cc;border-color:#ff6600;">
+                    <span class="pericolo-icon">⚡</span>
+                    <strong>Atmosfera ATEX zona 0/1</strong>
+                </div>
+                <div class="pericolo-item" style="background:#ffe6cc;border-color:#ff6600;">
+                    <span class="pericolo-icon">🔥</span>
+                    <strong>Rischio incendio/esplosione</strong>
+                </div>
+            </div>
+            <div style="background:#ff6600;color:white;padding:12px;text-align:center;font-size:26px;font-weight:bold;margin-top:12px;border-radius:6px;">
+                💣 ELIMINARE TUTTE LE FONTI DI INNESCO 💣
+            </div>
+            <p style="font-size:20px;margin-top:10px;"><strong>Frasi H:</strong> H220 Gas altamente infiammabile | H330 Letale se inalato | H280 Gas sotto pressione</p>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">🦺 DPI E ATTREZZATURE ATEX</div>
+            <ul class="dpi-list">
+                <li style="color:#ff6600;font-weight:bold;">APVR CICLO CHIUSO obbligatorio</li>
+                <li>Imbracatura + sistema recupero</li>
+                <li>Esplosimetro (LEL continuo)</li>
+                <li>Torce e attrezzature ATEX certificate</li>
+                <li>Tuta antifiamma + scarpe antistatiche</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">📋 MISURE OBBLIGATORIE</div>
+            <ul class="dpi-list">
+                <li>Bonifica 24h + lavaggio prima accesso</li>
+                <li>LEL &lt; 10% (altrimenti STOP lavori)</li>
+                <li>Eliminazione TOTALE fonti innesco</li>
+                <li>Permesso fuoco se necessario</li>
+                <li>Valutazione ATEX aggiornata</li>
+                <li>Coordinamento con VVF preventivo</li>
+            </ul>
+        </div>
+        
+        <div class="emergenza-box" style="background:#ff6600;">
+            <h3>🚨 EMERGENZE</h3>
+            <div class="numero">☎️ 115 - VVF "BIOGAS ATEX"</div>
+            <div class="numero">☎️ 118 - SANITARIA</div>
+            <p style="font-size:22px;margin-top:10px;">EVACUARE 50m - ATTENDERE VVF</p>
+        </div>
+        
+        <div class="footer-warning">
+            💣 ZONA ATEX - VIETATO FUMO/FIAMME/SCINTILLE ⚡
+        </div>
+        
+        <div class="normativa">
+            D.Lgs 81/08 art. 66 + ATEX - DPR 177/2011 - Allegato XXV - UNI EN ISO 7010 - Reg. CLP CE 1272/2008
+        </div>
+    </div>
+
+    <script>
+        function mostraCartello(tipo) {
+            // Nascondi tutti i cartelli
+            document.querySelectorAll('.cartello').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+            
+            // Mostra cartello selezionato
+            if (tipo === 'silos') {
+                document.getElementById('cartello-silos').classList.add('active');
+                document.querySelectorAll('.btn')[0].classList.add('active');
+            } else if (tipo === 'fossa') {
+                document.getElementById('cartello-fossa').classList.add('active');
+                document.querySelectorAll('.btn')[1].classList.add('active');
+            } else if (tipo === 'biogas') {
+                document.getElementById('cartello-biogas').classList.add('active');
+                document.querySelectorAll('.btn')[2].classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
